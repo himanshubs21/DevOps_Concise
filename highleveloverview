@@ -1,0 +1,895 @@
+If you're a DevOps engineer, the most important thing is understanding what actually moves from a developer's laptop to the website a user opens. The entire process is really about transforming source code → application → container → running service.
+
+I'll explain it from first principles.
+
+### The complete picture
+
+![](blob\:https://chatgpt.com/593adcab-9e7d-488c-8af0-969d7ac9bec0)
+
+A user only sees the website, but underneath, Kubernetes is running containers created from Docker images that Jenkins built from Git code.
+
+### Step 1: Developer writes code
+
+Imagine you're building Amazon.
+
+The frontend developer writes:
+
+HTML
+
+<button>Buy Now</button>
+
+The backend developer writes:
+
+Python
+
+Run
+
+@app.route("/buy")
+
+def buy():
+
+return "Order placed"
+
+This is just text files.
+
+|
+File
+
+|
+
+Purpose
+
+|
+| --- | --- |
+|
+
+`index.html`
+
+|
+
+Web page
+
+|
+|
+
+`style.css`
+
+|
+
+Design
+
+|
+|
+
+`app.py`
+
+|
+
+Backend logic
+
+|
+|
+
+`requirements.txt`
+
+|
+
+Python libraries
+
+|
+
+Nothing is running yet.
+
+### Step 2: Git stores the code
+
+The developer pushes code.
+
+Bash
+
+git add .
+
+git commit -m "Added payment feature"
+
+git push origin main
+
+Now GitHub contains the latest source code.
+
+Think of Git as the master copy of the application.
+
+### Step 3: CI starts automatically
+
+This is where Jenkins comes in.
+
+CI = Continuous Integration
+
+The moment code reaches GitHub, Jenkins gets notified through a webhook.
+
+Developer Push
+
+│
+
+▼
+
+GitHub Webhook
+
+│
+
+▼
+
+Jenkins
+
+Jenkins does not deploy.
+
+Its job is to verify that the code is healthy.
+
+### What exactly does Jenkins do?
+
+A typical Jenkins pipeline:
+
+groovy
+
+Checkout Code
+
+↓
+
+Install Dependencies
+
+↓
+
+Compile
+
+↓
+
+Run Unit Tests
+
+↓
+
+Run Security Scan
+
+↓
+
+Create Docker Image
+
+↓
+
+Push Image
+
+Let's understand each.
+
+### 1. Checkout
+
+Jenkins downloads the code.
+
+Bash
+
+git clone github.com/company/app.git
+
+Now Jenkins has the project.
+
+### 2. Build
+
+Suppose it's Java.
+
+Bash
+
+mvn clean package
+
+Output:
+
+target/app.jar
+
+If it's Node.js:
+
+Bash
+
+npm install
+
+npm run build
+
+Output:
+
+dist/
+
+The build converts source code into something executable.
+
+### 3. Testing
+
+Bash
+
+pytest
+
+or
+
+Bash
+
+npm test
+
+If tests fail:
+
+❌ Pipeline Failed
+
+Nothing goes to production.
+
+### 4. Security Scan
+
+Tools check vulnerabilities.
+
+Examples:
+
+* Trivy
+
+* Snyk
+
+* SonarQube
+
+If a critical vulnerability exists, Jenkins stops.
+
+### What is the artifact?
+
+After building, Jenkins creates an artifact.
+
+Examples:
+
+|
+Language
+
+|
+
+Artifact
+
+|
+| --- | --- |
+|
+
+Java
+
+|
+
+`.jar`
+
+|
+|
+
+Python
+
+|
+
+Application folder
+
+|
+|
+
+Node
+
+|
+
+`dist/`
+
+|
+|
+
+Go
+
+|
+
+Binary
+
+|
+
+But Kubernetes doesn't run JAR files directly.
+
+It runs containers.
+
+### Step 4: Docker creates an image
+
+This is the biggest concept.
+
+Suppose your app needs:
+
+* Ubuntu
+
+* Python
+
+* Flask
+
+* Your code
+
+Docker packs everything.
+
+![](blob\:https://chatgpt.com/9626fdf1-c4bd-44ab-a104-86088911ce65)
+
+Dockerfile:
+
+dockerfile
+
+FROM python:3.12
+
+COPY . /app
+
+RUN pip install -r requirements.txt
+
+CMD ["python", "app.py"]
+
+Build:
+
+Bash
+
+docker build -t ecommerce:v1 .
+
+Now you have an image.
+
+An image is like a template.
+
+It doesn't run.
+
+### Image vs Container
+
+This confuses everyone.
+
+|
+Image
+
+|
+
+Container
+
+|
+| --- | --- |
+|
+
+Blueprint
+
+|
+
+Running application
+
+|
+|
+
+Read only
+
+|
+
+Running process
+
+|
+|
+
+Stored in registry
+
+|
+
+Lives in memory
+
+|
+
+Example:
+
+Docker Image
+
+│
+
+▼
+
+docker run
+
+│
+
+▼
+
+Container
+
+One image can create 100 containers.
+
+### Step 5: Push image to Registry
+
+Jenkins uploads it.
+
+Bash
+
+docker push company/ecommerce:v1
+
+Registry examples:
+
+|
+Tool
+
+|
+
+Company
+
+|
+| --- | --- |
+|
+
+Docker Hub
+
+|
+
+Public
+
+|
+|
+
+Amazon ECR
+
+|
+
+AWS
+
+|
+|
+
+Azure ACR
+
+|
+
+Azure
+
+|
+|
+
+Google GCR
+
+|
+
+GCP
+
+|
+
+The registry stores images exactly like Git stores code.
+
+### Step 6: CD begins
+
+CD = Continuous Delivery / Continuous Deployment
+
+Now another tool deploys.
+
+Popular CD tools:
+
+|
+Tool
+
+|
+
+Use
+
+|
+| --- | --- |
+|
+
+ArgoCD
+
+|
+
+Kubernetes GitOps
+
+|
+|
+
+FluxCD
+
+|
+
+Kubernetes GitOps
+
+|
+|
+
+Spinnaker
+
+|
+
+Enterprise deployments
+
+|
+|
+
+Jenkins
+
+|
+
+Can also do CD
+
+|
+|
+
+GitHub Actions
+
+|
+
+CI + CD
+
+|
+
+ArgoCD is very common.
+
+### What does ArgoCD deploy?
+
+Not the code.
+
+Not the JAR.
+
+It deploys a Kubernetes manifest.
+
+Example:
+
+YAML
+
+apiVersion: apps/v1
+
+kind: Deployment
+
+spec:
+
+replicas: 3
+
+template:
+
+spec:
+
+containers:
+
+- image: company/ecommerce:v1
+
+Notice:
+
+Only the image name changes.
+
+### Step 7: Kubernetes pulls the image
+
+Kubernetes reads:
+
+YAML
+
+image: company/ecommerce:v1
+
+Then:
+
+Registry
+
+│
+
+▼
+
+Node downloads image
+
+│
+
+▼
+
+Container Runtime
+
+│
+
+▼
+
+Pod starts
+
+So yes—
+
+Kubernetes deploys containers, not code.
+
+The code is already inside the image.
+
+### What is a Pod?
+
+A Pod is a wrapper around one or more containers.
+
+![](blob\:https://chatgpt.com/39ff3146-0621-479e-ba8a-01e9ed6cf17d)
+
+Usually:
+
+* 1 Pod
+
+* 1 Container
+
+### Step 8: How does the website become visible?
+
+Let's trace one request.
+
+You type:
+
+amazon.com
+
+The request flows like this:
+
+![](blob\:https://chatgpt.com/8759a5dd-4ef6-4625-8a42-eab0616205f4)
+
+The Pod returns HTML.
+
+Browser renders it.
+
+That's the website.
+
+### Real deployment example
+
+Let's say a developer changes button color.
+
+### Before
+
+Blue Button
+
+Developer edits CSS.
+
+Pushes code.
+
+### Jenkins
+
+Checkout ✅
+
+Build ✅
+
+Test ✅
+
+Docker Build ✅
+
+Push Image ✅
+
+New image:
+
+ecommerce:v2
+
+### ArgoCD
+
+Updates Deployment.
+
+YAML
+
+image: ecommerce:v2
+
+### Kubernetes
+
+Old Pods:
+
+Pod A → v1
+
+Pod B → v1
+
+Pod C → v1
+
+Rolling update:
+
+Pod D → v2
+
+Delete A
+
+Pod E → v2
+
+Delete B
+
+Pod F → v2
+
+Delete C
+
+No downtime.
+
+Users now see the green button.
+
+### Where does each tool fit?
+
+|
+Stage
+
+|
+
+Purpose
+
+|
+
+Tools
+
+|
+| --- | --- | --- |
+|
+
+Source Control
+
+|
+
+Store code
+
+|
+
+GitHub, GitLab, Bitbucket
+
+|
+|
+
+CI
+
+|
+
+Build & test
+
+|
+
+Jenkins, GitHub Actions, GitLab CI
+
+|
+|
+
+Build
+
+|
+
+Create app
+
+|
+
+Maven, Gradle, npm
+
+|
+|
+
+Containerize
+
+|
+
+Package app
+
+|
+
+Docker, Buildah, Podman
+
+|
+|
+
+Registry
+
+|
+
+Store images
+
+|
+
+Docker Hub, ECR, ACR
+
+|
+|
+
+CD
+
+|
+
+Deploy
+
+|
+
+ArgoCD, FluxCD, Spinnaker
+
+|
+|
+
+Orchestration
+
+|
+
+Run containers
+
+|
+
+Kubernetes, OpenShift
+
+|
+
+### CI vs CD (very important)
+
+|
+CI
+
+|
+
+CD
+
+|
+| --- | --- |
+|
+
+Validates code
+
+|
+
+Delivers application
+
+|
+|
+
+Trigger: Git push
+
+|
+
+Trigger: New image / Manifest
+
+|
+|
+
+Produces artifact
+
+|
+
+Produces running pods
+
+|
+|
+
+Stops on failed tests
+
+|
+
+Performs rollout
+
+|
+
+### What actually gets deployed?
+
+|
+Stage
+
+|
+
+Object
+
+|
+| --- | --- |
+|
+
+Developer
+
+|
+
+Source code
+
+|
+|
+
+Jenkins
+
+|
+
+Artifact
+
+|
+|
+
+Docker
+
+|
+
+Image
+
+|
+|
+
+Registry
+
+|
+
+Image
+
+|
+|
+
+Kubernetes
+
+|
+
+Container inside Pod
+
+|
+|
+
+User
+
+|
+
+Website
+
+|
+
+The key takeaway is this:
+
+> Developers write code. Jenkins never deploys code directly. It builds and verifies the code, Docker packages it into an immutable image, Kubernetes runs that image as containers inside Pods, and Services/Ingress expose those Pods so users can access the website.
+
+This end-to-end flow is what you'll see in almost every modern DevOps environment.
+
