@@ -1,0 +1,11 @@
+namespace,pod,ready,status,restarts,age,ip,node,image
+prod,frontend-7d9f8c7b6d-a1b2c,1/1,Running,0,3d,10.244.1.10,k8s-worker-01,shop/frontend:v1.8.2
+prod,frontend-7d9f8c7b6d-d3e4f,1/1,Running,2,3d,10.244.1.11,k8s-worker-02,shop/frontend:v1.8.2
+prod,api-6c7d8f9b5a-a1b2c,1/1,Running,0,5d,10.244.1.20,k8s-worker-01,shop/api:v3.2.1
+prod,api-6c7d8f9b5a-d3e4f,1/1,Running,1,5d,10.244.1.21,k8s-worker-02,shop/api:v3.2.1
+prod,worker-5f8d9c7a6b-a1b2c,1/1,Running,0,7d,10.244.1.30,k8s-worker-01,shop/worker:v2.4.0
+prod,redis-0,1/1,Running,0,12d,10.244.1.40,k8s-worker-02,redis:8.2.2
+prod,api-6c7d8f9b5a-e5f6g,0/1,CrashLoopBackOff,8,22m,10.244.1.22,k8s-worker-01,shop/api:v3.2.2
+staging,api-78d6c9b8a7-x1y2z,1/1,Running,0,2d,10.244.2.10,k8s-worker-01,shop/api:v3.3.0-rc1
+prod,payment-5a6b7c8d9e-q1w2e,0/1,ImagePullBackOff,0,8m,<none>,k8s-worker-02,shop/payment:v9.1.0
+prod,metrics-server-5d8c7b6f9a-r4t5y,1/1,Running,0,15d,10.244.1.50,k8s-worker-01,metrics-server:v0.7.2
