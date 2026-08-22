@@ -1,0 +1,11 @@
+service,host,port,status,cpu_percent,memory_mb,restarts,owner
+nginx,web-01,80,active,12,180,1,platform
+nginx,web-02,80,active,9,172,0,platform
+redis,cache-01,6379,active,31,820,2,platform
+postgres,db-01,5432,active,44,2400,0,database
+kafka,kafka-01,9092,active,67,3100,3,messaging
+jenkins,ci-01,8080,active,28,1500,1,devops
+prometheus,mon-01,9090,active,18,1100,0,observability
+grafana,mon-01,3000,active,7,420,0,observability
+patroni,db-01,8008,active,4,250,0,database
+sonarqube,ci-02,9000,active,35,1900,1,security
