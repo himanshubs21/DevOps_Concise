@@ -1,0 +1,19 @@
+{
+  "application": "shop-api",
+  "environment": "production",
+  "version": "3.2.1",
+  "replicas": 3,
+  "port": 8080,
+  "features": {
+    "redis_cache": true,
+    "rate_limiting": true,
+    "audit_logging": false
+  },
+  "dependencies": [
+    {"name": "postgres", "host": "db-01", "port": 5432, "healthy": true},
+    {"name": "redis", "host": "cache-01", "port": 6379, "healthy": true},
+    {"name": "kafka", "host": "kafka-01", "port": 9092, "healthy": true}
+  ],
+  "owners": ["platform", "backend"],
+  "limits": {"cpu": "500m", "memory": "512Mi"}
+}
