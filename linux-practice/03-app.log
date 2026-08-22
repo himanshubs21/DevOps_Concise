@@ -1,0 +1,15 @@
+2026-08-22 10:00:01 INFO api request_id=abc101 user=himanshu latency_ms=42 status=200
+2026-08-22 10:00:02 INFO api request_id=abc102 user=anita latency_ms=91 status=200
+2026-08-22 10:00:03 WARN api request_id=abc103 user=rahul latency_ms=812 status=200
+2026-08-22 10:00:04 ERROR api request_id=abc104 user=priya latency_ms=1402 status=500 error=database_timeout
+2026-08-22 10:00:05 INFO api request_id=abc105 user=arjun latency_ms=33 status=201
+2026-08-22 10:00:06 ERROR api request_id=abc106 user=neha latency_ms=902 status=503 error=redis_timeout
+2026-08-22 10:00:07 INFO api request_id=abc107 user=vivek latency_ms=52 status=200
+2026-08-22 10:00:08 WARN api request_id=abc108 user=sneha latency_ms=701 status=200
+2026-08-22 10:00:09 INFO api request_id=abc109 user=rohit latency_ms=65 status=200
+2026-08-22 10:00:10 ERROR api request_id=abc110 user=meera latency_ms=1600 status=500 error=upstream_timeout
+2026-08-22 10:00:11 INFO api request_id=abc111 user=karan latency_ms=44 status=200
+2026-08-22 10:00:12 INFO api request_id=abc112 user=pooja latency_ms=47 status=200
+2026-08-22 10:00:13 ERROR api request_id=abc113 user=anita latency_ms=1200 status=500 error=database_timeout
+2026-08-22 10:00:14 WARN api request_id=abc114 user=rahul latency_ms=630 status=429 error=rate_limited
+2026-08-22 10:00:15 INFO api request_id=abc115 user=himanshu latency_ms=38 status=200
