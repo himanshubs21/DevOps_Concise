@@ -1,0 +1,6 @@
+Filesystem              Size  Used  Avail  Use%  Mount
+/dev/mapper/root          80G   61G    15G   82%  /
+/dev/mapper/var           40G   31G     7G   82%  /var
+/dev/mapper/logs          60G   53G     4G   93%  /var/log
+/dev/sdb1                 200G  142G    48G   75%  /data
+tmpfs                      8G   12M     8G    1%  /run
