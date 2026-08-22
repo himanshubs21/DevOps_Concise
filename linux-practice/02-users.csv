@@ -1,0 +1,13 @@
+id,username,department,role,status,last_login,failed_logins
+1001,himanshu,platform,devops,active,2026-08-22,0
+1002,anita,backend,developer,active,2026-08-21,1
+1003,rahul,frontend,developer,active,2026-08-22,0
+1004,priya,platform,admin,active,2026-08-20,2
+1005,arjun,qa,tester,active,2026-08-18,0
+1006,neha,security,analyst,locked,2026-08-01,8
+1007,vivek,backend,developer,inactive,2026-07-30,3
+1008,sneha,platform,sre,active,2026-08-22,0
+1009,rohit,qa,tester,active,2026-08-19,1
+1010,meera,finance,analyst,active,2026-08-17,0
+1011,karan,platform,devops,active,2026-08-22,4
+1012,pooja,security,admin,active,2026-08-21,0
