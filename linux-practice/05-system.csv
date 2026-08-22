@@ -1,0 +1,11 @@
+hostname,environment,os,ip,cpu_cores,memory_gb,disk_gb,uptime_days,role
+web-01,prod,Ubuntu-24.04,10.10.10.11,4,8,80,21,web
+web-02,prod,Ubuntu-24.04,10.10.10.12,4,8,80,35,web
+api-01,prod,Ubuntu-24.04,10.10.20.11,8,16,120,12,api
+api-02,prod,Ubuntu-24.04,10.10.20.12,8,16,120,48,api
+cache-01,prod,Ubuntu-24.04,10.10.30.11,4,16,100,61,redis
+db-01,prod,Ubuntu-24.04,10.10.40.11,16,64,500,77,database
+ci-01,dev,Ubuntu-24.04,10.10.50.11,8,16,200,9,jenkins
+ci-02,dev,Ubuntu-24.04,10.10.50.12,8,16,200,15,sonarqube
+k8s-worker-01,prod,Ubuntu-24.04,10.10.60.11,16,64,300,42,kubernetes
+k8s-worker-02,prod,Ubuntu-24.04,10.10.60.12,16,64,300,42,kubernetes
